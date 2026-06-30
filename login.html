@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<style>
+    * { box-sizing: border-box; }
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .card {
+        background: #ffffff;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(219, 39, 119, 0.08);
+        width: 340px;
+        border: 1px solid rgba(251, 207, 232, 0.4);
+    }
+    h2 {
+        text-align: center;
+        margin-bottom: 24px;
+        color: #9d174d; /* Deep berry */
+        font-weight: 600;
+        letter-spacing: -0.5px;
+    }
+    label {
+        display: block;
+        margin-top: 14px;
+        margin-bottom: 6px;
+        font-size: 13px;
+        font-weight: 500;
+        color: #be185d; /* Medium rose */
+    }
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        border: 1px solid #fbcfe8; /* Soft blush border */
+        border-radius: 10px;
+        font-size: 14px;
+        background-color: #fff9fa;
+        color: #4c0519;
+        transition: all 0.3s ease;
+        outline: none;
+    }
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+        border-color: #f43f5e;
+        background-color: #ffffff;
+        box-shadow: 0 0 0 3px rgba(244, 63, 94, 0.15);
+    }
+    button {
+        width: 100%;
+        margin-top: 24px;
+        padding: 12px;
+        background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 15px;
+        font-weight: 600;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+        transition: all 0.2s ease;
+    }
+    button:hover { 
+        background: linear-gradient(135deg, #e11d48 0%, #db2777 100%);
+        box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+        transform: translateY(-1px);
+    }
+    button:active {
+        transform: translateY(0);
+    }
+    .msg {
+        margin-top: 16px;
+        padding: 11px;
+        border-radius: 8px;
+        font-size: 13px;
+        text-align: center;
+    }
+    .error { background: #ffe4e6; color: #9f1239; border: 1px solid #fecdd3; }
+    .success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
+    .switch {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 13px;
+        color: #881337;
+    }
+    .switch a { 
+        color: #db2777; 
+        text-decoration: none; 
+        font-weight: 600;
+        transition: color 0.2s ease;
+    }
+    .switch a:hover {
+        color: #9d174d;
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Log In</h2>
+
+    <div id="messageBox"></div>
+
+    <form action="login.php" method="POST">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required>
+
+        <button type="submit">Log In</button>
+    </form>
+
+    <div class="switch">
+        Don't have an account? <a href="register.html">Register</a>
+    </div>
+</div>
+
+<script>
+    // Read ?error=... or ?success=... from the URL (set by login.php redirect)
+    const params = new URLSearchParams(window.location.search);
+    const box = document.getElementById('messageBox');
+
+    if (params.has('error')) {
+        box.innerHTML = '<div class="msg error">' + params.get('error') + '</div>';
+    } else if (params.has('success')) {
+        box.innerHTML = '<div class="msg success">' + params.get('success') + '</div>';
+    }
+</script>
+
+</body>
+</html>

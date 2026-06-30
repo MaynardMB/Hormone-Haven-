@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hormone Haven | Welcome</title>
+<!-- Elegant fonts for a modern, feminine premium look -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+    * { box-sizing: border-box; }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 50%, #fce7f3 100%);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 40px 20px;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    /* Fixed positioning ensures background shapes don't throw off the center alignment */
+    body::before, body::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        background: linear-gradient(135deg, rgba(251, 207, 232, 0.4), rgba(244, 63, 94, 0.1));
+        z-index: 0;
+        pointer-events: none;
+    }
+    body::before { width: 300px; height: 300px; top: -50px; left: -50px; }
+    body::after { width: 400px; height: 400px; bottom: -100px; right: -50px; }
+
+    .card {
+        background: #ffffff; /* Solid vibrant white for ultimate centering focus */
+        padding: 45px 35px;
+        border-radius: 24px;
+        box-shadow: 0 15px 35px rgba(219, 39, 119, 0.1), 0 4px 12px rgba(0, 0, 0, 0.02);
+        width: 100%;
+        max-width: 410px;
+        text-align: center;
+        border: 1px solid rgba(251, 207, 232, 0.5);
+        z-index: 1;
+    }
+
+    .badge {
+        display: inline-block;
+        background: #fdf2f8;
+        color: #be185d;
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 18px;
+        border: 1px solid #fbcfe8;
+    }
+
+    h1 {
+        font-family: 'Playfair Display', serif;
+        color: #9d174d; /* Deep rich berry */
+        margin: 0 0 12px 0;
+        font-size: 34px;
+        font-weight: 600;
+    }
+
+    .subtitle {
+        color: #be185d; 
+        font-size: 15px;
+        margin-bottom: 28px;
+        line-height: 1.5;
+        font-weight: 500;
+    }
+
+    /* Highly readable middle content box */
+    .features-box {
+        background: #fff5f7; /* Slightly tinted for focus */
+        border-radius: 16px;
+        padding: 22px 20px;
+        margin-bottom: 32px;
+        text-align: left;
+        border: 1px solid rgba(251, 207, 232, 0.6);
+    }
+
+    .features-box h2 {
+        font-size: 13px;
+        color: #9d174d;
+        margin: 0 0 14px 0;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        font-weight: 600;
+        text-align: center;
+    }
+
+    .feature-item {
+        font-size: 14px; /* Slightly larger text for legibility */
+        color: #2d0611; /* Darkened for high reading contrast */
+        margin-bottom: 12px;
+        line-height: 1.5;
+        display: flex;
+        align-items: flex-start;
+    }
+
+    .feature-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .feature-item strong {
+        color: #881337; /* Pops the keywords */
+    }
+
+    .feature-item::before {
+        content: "✦";
+        color: #ec4899;
+        margin-right: 10px;
+        font-size: 14px;
+        flex-shrink: 0;
+        margin-top: 1px;
+    }
+
+    .btn {
+        display: block;
+        width: 100%;
+        padding: 14px;
+        margin-bottom: 14px;
+        border-radius: 12px;
+        font-size: 15px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        border: none;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .btn-login {
+        background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+        color: #fff;
+        box-shadow: 0 4px 15px rgba(236, 72, 153, 0.25);
+    }
+
+    .btn-login:hover { 
+        background: linear-gradient(135deg, #e11d48 0%, #db2777 100%);
+        box-shadow: 0 6px 20px rgba(236, 72, 153, 0.35);
+        transform: translateY(-1.5px);
+    }
+
+    .btn-login:active {
+        transform: translateY(0);
+    }
+
+    .btn-register {
+        background: #ffffff;
+        color: #db2777;
+        border: 2px solid #fbcfe8;
+        margin-bottom: 0;
+    }
+
+    .btn-register:hover { 
+        background: #fff5f7;
+        border-color: #f43f5e;
+        color: #e11d48;
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+    <span class="badge">Strong &amp; Beautiful</span>
+    <h1>Hormone Haven</h1>
+    <p class="subtitle">Join a community of women redefining strength through lifting weights.</p>
+
+    <!-- Optimized Female Weightlifting Content -->
+    <div class="features-box">
+        <h2>Why Lift Weights?</h2>
+        <div class="feature-item"><span><strong>Build Confident Strength:</strong> Shape your body, boost your metabolism, and feel unstoppable.</span></div>
+        <div class="feature-item"><span><strong>Empower Your Mind:</strong> Mental clarity, stress relief, and a community that lifts each other up.</span></div>
+        <div class="feature-item"><span><strong>Designed For You:</strong> Personalized tracks for heavy/mild lifting, toning, or starting your very first day.</span></div>
+    </div>
+
+    <a href="login.html" class="btn btn-login">Log In to Your Space</a>
+    <a href="register.html" class="btn btn-register">Create Account</a>
+</div>
+
+</body>
+</html>
